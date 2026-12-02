@@ -1,0 +1,4 @@
+# NandiOS: Latin American keyboard in Plasma.
+[Layout]
+LayoutList=latam
+Use=true

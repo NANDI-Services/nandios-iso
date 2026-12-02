@@ -1,0 +1,51 @@
+name: Build ISO
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "profile/**"
+      - "scripts/**"
+      - ".github/workflows/build-iso.yml"
+
+concurrency:
+  group: build-iso
+  cancel-in-progress: true
+
+jobs:
+  iso:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      # A KDE ISO needs ~15 GB of scratch space; the runner image ships ~30 GB
+      # of SDKs we don't use.
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          sudo docker image prune --all --force >/dev/null
+          df -h /
+
+      - uses: actions/checkout@v5
+
+      - uses: actions/checkout@v5
+        with:
+          repository: Rettercorp/nandios-repo
+          path: nandios-repo
+
+      # mkarchiso needs root and loop/mount capabilities: privileged container.
+      - name: Build ISO (archlinux container)
+        run: |
+          docker run --rm --privileged \
+            -v "$PWD":/workspace -e WORKSPACE=/workspace -w /workspace \
+            archlinux:latest bash scripts/build-iso.sh
+
+      - name: Upload ISO
+        uses: actions/upload-artifact@v7
+        with:
+          name: nandios-iso
+          path: |
+            out/*.iso
+            out/SHA256SUMS
+          compression-level: 0
+          retention-days: 14

@@ -1,0 +1,2 @@
+# NandiOS live session only: the live user is the administrator.
+live ALL=(ALL:ALL) NOPASSWD: ALL
