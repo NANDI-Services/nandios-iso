@@ -15,7 +15,7 @@ nandios-repo (catálogo + paquetes firmados en repo.rettercorp.com)
 GitHub Actions ─ contenedor archlinux privilegiado ─ mkarchiso
         │
         ▼
-nandios-AAAA.MM.DD-x86_64.iso  (+ SHA256SUMS, artifact del workflow)
+nandios-AAAA.MM.DD-x86_64.iso → Cloudflare R2 (repo.rettercorp.com/iso/, últimas 3)
 ```
 
 ## Qué trae la ISO
@@ -33,9 +33,10 @@ Sesión live: usuario `live` sin contraseña, con `sudo` sin contraseña.
 
 ## Obtener la ISO
 
-1. *Actions* → **Build ISO** → la última corrida en verde → artifact
-   `nandios-iso`.
-2. Verificar: `sha256sum -c SHA256SUMS`.
+1. Descargar desde `https://repo.rettercorp.com/iso/` (la última está en
+   [`latest.txt`](https://repo.rettercorp.com/iso/latest.txt)). Se publican
+   las 3 más recientes.
+2. Verificar con [`SHA256SUMS`](https://repo.rettercorp.com/iso/SHA256SUMS).
 3. Grabar en un pendrive con Ventoy, Rufus (modo DD) o
    `dd if=nandios-*.iso of=/dev/sdX bs=4M status=progress`.
 

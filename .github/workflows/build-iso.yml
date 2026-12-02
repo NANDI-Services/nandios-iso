@@ -40,7 +40,26 @@ jobs:
             -v "$PWD":/workspace -e WORKSPACE=/workspace -w /workspace \
             archlinux:latest bash scripts/build-iso.sh
 
-      - name: Upload ISO
+      # Public download: https://repo.rettercorp.com/iso/ (see docs/02).
+      - name: Publish to Cloudflare R2 (keep the newest 3)
+        env:
+          KEEP: "3"          # ISOs kept in R2; ~2.7 GB each (R2 free tier: 10 GB)
+          R2_BUCKET: nandios-repo
+          RCLONE_CONFIG_R2_TYPE: s3
+          RCLONE_CONFIG_R2_PROVIDER: Cloudflare
+          RCLONE_CONFIG_R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          RCLONE_CONFIG_R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          RCLONE_CONFIG_R2_ENDPOINT: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+          RCLONE_CONFIG_R2_REGION: auto
+          RCLONE_CONFIG_R2_NO_CHECK_BUCKET: "true"
+        run: |
+          curl -fsSL https://rclone.org/install.sh | sudo bash >/dev/null
+          rclone version | head -1
+          sudo chown -R "$USER" out
+          bash scripts/publish-iso.sh out
+
+      # Short-lived copy for debugging a build; the public download is R2.
+      - name: Upload ISO artifact
         uses: actions/upload-artifact@v7
         with:
           name: nandios-iso
@@ -48,4 +67,4 @@ jobs:
             out/*.iso
             out/SHA256SUMS
           compression-level: 0
-          retention-days: 14
+          retention-days: 3

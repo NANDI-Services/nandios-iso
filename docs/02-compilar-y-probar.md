@@ -9,15 +9,38 @@
 2. Hace checkout de este repo y de `nandios-repo` (catálogo y clave pública).
 3. Corre `scripts/build-iso.sh` en un contenedor `archlinux:latest`
    **privilegiado**, porque `mkarchiso` necesita root y montajes.
-4. Sube la ISO y `SHA256SUMS` como artifact (14 días).
+4. **Publica en Cloudflare R2** (`scripts/publish-iso.sh`) y deja solo las
+   **3 más recientes**.
+5. Además guarda una copia como artifact por 3 días, para depurar.
 
-Costo: cero. El repo es público y Actions no cobra minutos en repos públicos.
+Costo: cero. Actions no cobra minutos en repos públicos y R2 no cobra
+descargas. Almacenamiento: 3 ISO de ~2,7 GB más el repo de paquetes
+(~1,5 GB) son ~9,5 GB, dentro de los 10 GB gratis. Si las ISO crecen, bajar
+`KEEP` a 2 en `.github/workflows/build-iso.yml`.
 
-Bajar la última ISO a la PC:
+## Descargar
+
+| URL | Qué es |
+|---|---|
+| `https://repo.rettercorp.com/iso/latest.txt` | Nombre de la ISO más nueva |
+| `https://repo.rettercorp.com/iso/nandios-AAAA.MM.DD-x86_64.iso` | La ISO |
+| `https://repo.rettercorp.com/iso/SHA256SUMS` | Checksums de todas las ISO publicadas |
 
 ```bash
-gh run download -R Rettercorp/nandios-iso -n nandios-iso -D F:/NandiOS/iso
+ISO=$(curl -fsSL https://repo.rettercorp.com/iso/latest.txt)
+curl -fLO "https://repo.rettercorp.com/iso/$ISO"
+curl -fsSL https://repo.rettercorp.com/iso/SHA256SUMS | sha256sum -c --ignore-missing
 ```
+
+### Historial
+
+- Cada ISO lleva la fecha de compilación en el nombre. Las más nuevas son las
+  últimas en orden alfabético.
+- Se conservan las `KEEP` (3) más nuevas; al publicar una nueva se borra la
+  más vieja con su `.sha256`.
+- Compilar dos veces el mismo día **reemplaza** la ISO de ese día.
+- Para conservar una ISO para siempre (por ejemplo, una versión "estable"),
+  bajarla y guardarla aparte. Por ejemplo, en el NAS.
 
 ## Localmente (Arch o contenedor)
 
