@@ -45,8 +45,8 @@ curl -fsSL https://repo.rettercorp.com/iso/SHA256SUMS | sha256sum -c --ignore-mi
 ## Localmente (Arch o contenedor)
 
 ```bash
-git clone https://github.com/Rettercorp/nandios-iso && cd nandios-iso
-git clone https://github.com/Rettercorp/nandios-repo
+git clone https://github.com/NANDI-Services/nandios-iso && cd nandios-iso
+git clone https://github.com/NANDI-Services/nandios-repo
 sudo WORKSPACE=$PWD bash scripts/build-iso.sh     # en Arch
 # o con Docker/Podman en cualquier Linux:
 docker run --rm --privileged -v "$PWD":/workspace -e WORKSPACE=/workspace \

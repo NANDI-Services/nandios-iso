@@ -25,7 +25,7 @@ nandios-AAAA.MM.DD-x86_64.iso → Cloudflare R2 (repo.rettercorp.com/iso/, últi
 | Base | Perfil `releng` de archiso v92: kernel, firmware, herramientas de disco y rescate, accesibilidad (lector de pantalla), soporte de VMs |
 | Escritorio | KDE Plasma (Wayland) + SDDM con inicio automático, NetworkManager, PipeWire, Bluetooth, CUPS, drivers Mesa/Vulkan |
 | Apps básicas | Dolphin, Konsole, Kate, Ark, Gwenview, Okular, KCalc, Partition Manager |
-| Catálogo NandiOS | Todo lo `preinstalado` + lo `por_defecto` de [`catalog/nandios-apps.yaml`](https://github.com/Rettercorp/nandios-repo/blob/main/catalog/nandios-apps.yaml), excepto Flatpak |
+| Catálogo NandiOS | Todo lo `preinstalado` + lo `por_defecto` de [`catalog/nandios-apps.yaml`](https://github.com/NANDI-Services/nandios-repo/blob/main/catalog/nandios-apps.yaml), excepto Flatpak |
 | Regional | Español (Argentina), teclado latinoamericano, hora de Buenos Aires |
 | Repos | `core`, `extra`, `multilib` y `[nandios]` (firmado), en la ISO y en el sistema |
 

@@ -4,7 +4,7 @@
 # Runs as root inside a privileged archlinux container (see
 # .github/workflows/build-iso.yml). Expects:
 #   $WORKSPACE/profile        this repo's archiso profile
-#   $WORKSPACE/nandios-repo   checkout of Rettercorp/nandios-repo (catalog + key)
+#   $WORKSPACE/nandios-repo   checkout of NANDI-Services/nandios-repo (catalog + key)
 # Output: $WORKSPACE/out/nandios-<date>-x86_64.iso + SHA256SUMS
 set -euo pipefail
 

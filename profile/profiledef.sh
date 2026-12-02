@@ -5,7 +5,7 @@
 
 iso_name="nandios"
 iso_label="NANDIOS_$(date --date="@${SOURCE_DATE_EPOCH:-$(date +%s)}" +%Y%m)"
-iso_publisher="NandiOS <https://github.com/Rettercorp/nandios-iso>"
+iso_publisher="NandiOS <https://github.com/NANDI-Services/nandios-iso>"
 iso_application="NandiOS Live"
 iso_version="$(date --date="@${SOURCE_DATE_EPOCH:-$(date +%s)}" +%Y.%m.%d)"
 install_dir="arch"

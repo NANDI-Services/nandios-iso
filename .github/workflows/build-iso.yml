@@ -30,7 +30,7 @@ jobs:
 
       - uses: actions/checkout@v5
         with:
-          repository: Rettercorp/nandios-repo
+          repository: NANDI-Services/nandios-repo
           path: nandios-repo
 
       # mkarchiso needs root and loop/mount capabilities: privileged container.
