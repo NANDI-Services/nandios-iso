@@ -1,6 +1,5 @@
 # remove from airootfs!
-# Creates the passwordless "live" user once every package (and the system
-# groups made by systemd-sysusers) is installed.
+# Creates the NandiOS live user and its desktop (see nandios-live-user.sh).
 [Trigger]
 Operation = Install
 Type = Package
@@ -10,4 +9,4 @@ Target = plasma-workspace
 Description = Creating the NandiOS live user...
 When = PostTransaction
 Depends = shadow
-Exec = /bin/sh -c "id live >/dev/null 2>&1 || { useradd -m -u 1000 -U -G wheel,audio,video,network,lp,storage,input -s /bin/bash -c 'NandiOS Live' live && passwd -d live; }"
+Exec = /bin/sh /etc/pacman.d/hooks/nandios-live-user.sh

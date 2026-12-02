@@ -181,4 +181,8 @@ noto-fonts
 noto-fonts-cjk
 glibc-locales
 
+# --- Installer (live ISO only; removed from the installed system)
+calamares
+nandios-calamares
+
 # --- Catalog (appended by scripts/build-iso.sh from nandios-repo/catalog)

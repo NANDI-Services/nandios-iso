@@ -1,0 +1,7 @@
+// NandiOS live session only (removed from the installed system):
+// the passwordless "live" user may start the installer.
+polkit.addRule(function (action, subject) {
+    if (action.id == "io.calamares.calamares.pkexec.run" && subject.user == "live") {
+        return polkit.Result.YES;
+    }
+});

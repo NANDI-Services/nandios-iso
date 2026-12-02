@@ -83,3 +83,17 @@ qemu-system-x86_64 -enable-kvm -m 8G -smp 4 -cpu host \
 - [ ] WhatsApp (WebApp) abre en ventana propia. Sin Chrome en la ISO abre en el
       navegador disponible; con Chrome (Flatpak) instalado, en ventana de app
 - [ ] Compartir pantalla en Meet (necesita navegador)
+- [ ] Splash `nandi-os` al arrancar (barra de progreso) y al apagar
+- [ ] Fondo de NandiOS en el escritorio y en la pantalla de bloqueo
+- [ ] "Instalar NandiOS" en el escritorio abre Calamares sin pedir contraseña
+
+### Checklist de la instalación (Calamares)
+
+- [ ] Borrar disco con btrfs (UEFI y BIOS); y una vez junto a Windows
+- [ ] Destildar una app por defecto (por ejemplo, RustDesk) → no queda instalada
+- [ ] Tildar una app opcional (por ejemplo, Kdenlive) → queda instalada
+- [ ] Chrome (Flatpak): con internet, instalado; sin internet, se instala en
+      el primer arranque con red
+- [ ] El sistema instalado arranca con el splash, sin autologin, sin usuario `live`
+- [ ] `snapper list` muestra la config `root`; `sudo pacman -Syu` crea instantáneas
+- [ ] `pacman -Q calamares` no está instalado

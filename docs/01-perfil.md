@@ -33,9 +33,10 @@ VMware.
 
 ### Usuario `live`
 
-Lo crea el hook de pacman `90-nandios-live-user.hook` al terminar de instalar
-los paquetes, cuando ya existen los grupos del sistema. Lleva la marca
-`remove from airootfs!`, así que el hook de `releng` lo borra de la ISO final.
+Lo crea el hook de pacman `90-nandios-live-user.hook`, que ejecuta
+`nandios-live-user.sh`, al terminar de instalar los paquetes, cuando ya
+existen los grupos del sistema. Los dos archivos llevan la marca
+`remove from airootfs!`, así que el hook de `releng` los borra de la ISO final.
 Grupos: `wheel`, `audio`, `video`, `network`, `lp`, `storage`, `input`.
 `sudo` sin contraseña, solo en la sesión live (`/etc/sudoers.d/live`).
 
@@ -59,6 +60,29 @@ rompería la ISO. Por eso el perfil **no tiene enlaces**: están declarados en
 `profile/symlinks.list` (`ruta -> destino`) y `scripts/build-iso.sh` los crea
 antes de llamar a `mkarchiso`. Servicios habilitados, `default.target` y
 zona horaria se definen ahí.
+
+### Pantalla de arranque (Plymouth)
+
+- `airootfs/etc/mkinitcpio.conf.d/archiso.conf`: hooks `kms` y `plymouth` justo
+  después de `udev`.
+- Menús de arranque: `quiet splash` en las entradas normales. Las entradas con
+  lector de pantalla quedan **sin** splash, para no tapar la consola de
+  accesibilidad.
+- `airootfs/etc/plymouth/plymouthd.conf`: `Theme=nandi-os`. El tema viene del
+  catálogo (`plymouth-theme-nandi-os`).
+
+### Instalador (Calamares)
+
+- `calamares` y `nandios-calamares` están en `packages.x86_64`, sección
+  *Installer*: van en la ISO, pero el paso de limpieza del instalador los
+  quita del sistema instalado.
+- Acceso **"Instalar NandiOS"** en el escritorio live. Lo crea
+  `nandios-live-user.sh`, que además oculta la entrada genérica de Calamares.
+- `airootfs/etc/polkit-1/rules.d/49-nandios-live.rules`: el usuario `live`, que
+  no tiene contraseña, puede abrir el instalador sin que se la pida. Solo en
+  la ISO; la limpieza la borra del sistema instalado.
+- Configuración, pasos y selección de apps: `nandios-calamares` en
+  `nandios-repo` (`docs/15-instalador.md`).
 
 ## Paquetes
 
