@@ -5,6 +5,11 @@
 #   https://repo.rettercorp.com/iso/nandios-AAAA.MM.DD-x86_64.iso.sha256
 #   https://repo.rettercorp.com/iso/latest.txt     name of the newest ISO
 #   https://repo.rettercorp.com/iso/SHA256SUMS     checksums of every ISO kept
+#   https://repo.rettercorp.com/iso/nandios-latest-x86_64.iso         fixed link
+#   https://repo.rettercorp.com/iso/nandios-latest-x86_64.iso.sha256  (public posts)
+#
+# The fixed link is a server-side copy of the newest ISO (R2 has no redirects),
+# so links in posts and on the web never break when a new ISO is built.
 #
 # ISO names carry the build date, so "newest" = last in name order. Rebuilding
 # on the same day replaces that day's ISO instead of adding one.
@@ -27,7 +32,7 @@ rclone copyto "$iso" "$DEST/$iso" "${NOCACHE[@]}" \
 rclone copyto "$iso.sha256" "$DEST/$iso.sha256" "${NOCACHE[@]}"
 
 echo "==> Retention: keep the newest $KEEP"
-mapfile -t isos < <(rclone lsf --files-only "$DEST" --include 'nandios-*-x86_64.iso' | sort -r)
+mapfile -t isos < <(rclone lsf --files-only "$DEST" --exclude 'nandios-latest-*' --include 'nandios-*-x86_64.iso' | sort -r)
 for old in "${isos[@]:$KEEP}"; do
   echo "  - $old"
   rclone deletefile "$DEST/$old"
@@ -35,11 +40,19 @@ for old in "${isos[@]:$KEEP}"; do
 done
 
 echo "==> Index"
-mapfile -t kept < <(rclone lsf --files-only "$DEST" --include 'nandios-*-x86_64.iso' | sort -r)
+mapfile -t kept < <(rclone lsf --files-only "$DEST" --exclude 'nandios-latest-*' --include 'nandios-*-x86_64.iso' | sort -r)
 : > SHA256SUMS
 for f in "${kept[@]}"; do rclone cat "$DEST/$f.sha256" >> SHA256SUMS; done
 printf '%s\n' "${kept[0]}" > latest.txt
 rclone copyto SHA256SUMS "$DEST/SHA256SUMS" "${NOCACHE[@]}"
 rclone copyto latest.txt "$DEST/latest.txt" "${NOCACHE[@]}"
+
+echo "==> Fixed link: nandios-latest-x86_64.iso = ${kept[0]}"
+LATEST=nandios-latest-x86_64.iso
+rclone copyto "$DEST/${kept[0]}" "$DEST/$LATEST" "${NOCACHE[@]}" -v
+rclone cat "$DEST/${kept[0]}.sha256" | sed "s|  .*|  $LATEST|" > "$LATEST.sha256"
+rclone copyto "$LATEST.sha256" "$DEST/$LATEST.sha256" "${NOCACHE[@]}"
 cat SHA256SUMS
+cat "$LATEST.sha256"
 echo "latest: https://repo.rettercorp.com/iso/${kept[0]}"
+echo "fixed:  https://repo.rettercorp.com/iso/$LATEST"

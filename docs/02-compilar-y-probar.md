@@ -9,19 +9,23 @@
 2. Hace checkout de este repo y de `nandios-repo` (catálogo y clave pública).
 3. Corre `scripts/build-iso.sh` en un contenedor `archlinux:latest`
    **privilegiado**, porque `mkarchiso` necesita root y montajes.
-4. **Publica en Cloudflare R2** (`scripts/publish-iso.sh`) y deja solo las
-   **3 más recientes**.
+4. **Publica en Cloudflare R2** (`scripts/publish-iso.sh`), deja solo las
+   **2 más recientes** con fecha y actualiza el **link fijo**
+   `nandios-latest-x86_64.iso` (copia dentro de R2 de la más nueva).
 5. Además guarda una copia como artifact por 3 días, para depurar.
 
-Costo: cero. Actions no cobra minutos en repos públicos y R2 no cobra
-descargas. Almacenamiento: 3 ISO de ~2,7 GB más el repo de paquetes
-(~1,5 GB) son ~9,5 GB, dentro de los 10 GB gratis. Si las ISO crecen, bajar
-`KEEP` a 2 en `.github/workflows/build-iso.yml`.
+Costo: Actions no cobra minutos en repos públicos y R2 no cobra descargas
+(egress), así que miles de descargas desde LinkedIn no cuestan nada. Lo único
+que se paga es almacenamiento por encima de 10 GB: 2 ISO con fecha + el link
+fijo (~3,6 GB cada una) más el repo de paquetes son ~13 GB, unos USD 0,05 por
+mes. `KEEP` está en `.github/workflows/build-iso.yml`.
 
 ## Descargar
 
 | URL | Qué es |
 |---|---|
+| `https://repo.rettercorp.com/iso/nandios-latest-x86_64.iso` | **Link fijo**: siempre la ISO más nueva. Es el que va en la web y en publicaciones |
+| `https://repo.rettercorp.com/iso/nandios-latest-x86_64.iso.sha256` | Su checksum |
 | `https://repo.rettercorp.com/iso/latest.txt` | Nombre de la ISO más nueva |
 | `https://repo.rettercorp.com/iso/nandios-AAAA.MM.DD-x86_64.iso` | La ISO |
 | `https://repo.rettercorp.com/iso/SHA256SUMS` | Checksums de todas las ISO publicadas |
@@ -36,7 +40,7 @@ curl -fsSL https://repo.rettercorp.com/iso/SHA256SUMS | sha256sum -c --ignore-mi
 
 - Cada ISO lleva la fecha de compilación en el nombre. Las más nuevas son las
   últimas en orden alfabético.
-- Se conservan las `KEEP` (3) más nuevas; al publicar una nueva se borra la
+- Se conservan las `KEEP` (2) más nuevas con fecha (el link fijo no cuenta); al publicar una nueva se borra la
   más vieja con su `.sha256`.
 - Compilar dos veces el mismo día **reemplaza** la ISO de ese día.
 - Para conservar una ISO para siempre (por ejemplo, una versión "estable"),

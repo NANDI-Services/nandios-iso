@@ -1,12 +1,17 @@
 # NandiOS · ISO
 
 Perfil de [archiso](https://gitlab.archlinux.org/archlinux/archiso) y pipeline
-que construye la **ISO live de NandiOS**: arranca directo a un escritorio KDE
-Plasma con el software de fábrica de NandiOS, sin instalar nada en el disco.
+que construye la **ISO de NandiOS**: arranca en vivo a un escritorio KDE Plasma
+con todo lo de NandiOS, para probarla sin tocar el disco, y trae el
+**instalador gráfico** (Calamares) con la selección de apps.
 
-> **Etapa 2 (actual): ISO live base.** Sin tema visual propio ni logos,
-> todavía sin instalador. La selección de apps al instalar llega en la
-> etapa 3 con **Calamares**.
+> **¿Querés probar NandiOS?** Descargá la ISO desde
+> **https://repo.rettercorp.com/iso/nandios-latest-x86_64.iso** y seguí los
+> pasos de instalación (incluido **desactivar Secure Boot**) en el
+> [README principal](https://github.com/NANDI-Services/nandios-repo#instalar).
+> Para sumarte al proyecto:
+> [CONTRIBUTING.md](https://github.com/NANDI-Services/nandios-repo/blob/main/CONTRIBUTING.md).
+> Licencia: [MIT](LICENSE).
 
 ```
 nandios-repo (catálogo + paquetes firmados en repo.rettercorp.com)
@@ -15,7 +20,7 @@ nandios-repo (catálogo + paquetes firmados en repo.rettercorp.com)
 GitHub Actions ─ contenedor archlinux privilegiado ─ mkarchiso
         │
         ▼
-nandios-AAAA.MM.DD-x86_64.iso → Cloudflare R2 (repo.rettercorp.com/iso/, últimas 3)
+nandios-AAAA.MM.DD-x86_64.iso → Cloudflare R2 (repo.rettercorp.com/iso/: últimas 2 + nandios-latest)
 ```
 
 ## Qué trae la ISO
@@ -33,12 +38,18 @@ Sesión live: usuario `live` sin contraseña, con `sudo` sin contraseña.
 
 ## Obtener la ISO
 
-1. Descargar desde `https://repo.rettercorp.com/iso/` (la última está en
-   [`latest.txt`](https://repo.rettercorp.com/iso/latest.txt)). Se publican
-   las 3 más recientes.
-2. Verificar con [`SHA256SUMS`](https://repo.rettercorp.com/iso/SHA256SUMS).
-3. Grabar en un pendrive con Ventoy, Rufus (modo DD) o
+1. Descargar el **link fijo**
+   [`nandios-latest-x86_64.iso`](https://repo.rettercorp.com/iso/nandios-latest-x86_64.iso)
+   (siempre la más nueva). También quedan las 2 más recientes con fecha
+   (`nandios-AAAA.MM.DD-x86_64.iso`; el nombre de la última está en
+   [`latest.txt`](https://repo.rettercorp.com/iso/latest.txt)).
+2. Verificar con
+   [`nandios-latest-x86_64.iso.sha256`](https://repo.rettercorp.com/iso/nandios-latest-x86_64.iso.sha256)
+   o [`SHA256SUMS`](https://repo.rettercorp.com/iso/SHA256SUMS).
+3. Grabar en un pendrive con Rufus (modo DD), balenaEtcher o
    `dd if=nandios-*.iso of=/dev/sdX bs=4M status=progress`.
+4. **Secure Boot desactivado:** la ISO todavía no arranca con Secure Boot
+   (no está firmada con shim).
 
 Compilar: *Actions* → **Build ISO** → *Run workflow*. También se compila sola
 con cada push a `main` que toque `profile/` o `scripts/`.
