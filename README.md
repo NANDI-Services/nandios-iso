@@ -56,6 +56,18 @@ Sesión live: usuario `live` sin contraseña, con `sudo` sin contraseña.
 Compilar: *Actions* → **Build ISO** → *Run workflow*. También se compila sola
 con cada push a `main` que toque `profile/` o `scripts/`.
 
+## Antes de instalar junto a Windows
+
+NandiOS es Beta. Si la PC tiene Windows:
+
+1. **Copiá tus archivos** a un disco externo o a la nube.
+2. **Guardá la clave de BitLocker** (o "cifrado de dispositivo"), si está
+   activado: Windows puede pedirla al desactivar Secure Boot.
+3. **Desactivá el inicio rápido** (Panel de control → Opciones de energía →
+   "Elegir el comportamiento de los botones de inicio/apagado") y **apagá
+   Windows del todo**. El instalador no avisa si quedó a medio apagar, y
+   achicar la partición así puede hacerte perder datos.
+
 ## Documentación
 
 | Documento | Para qué |
