@@ -7,6 +7,9 @@
 #   $WORKSPACE/nandios-repo   checkout of NANDI-Services/nandios-repo (catalog + key)
 # Output: $WORKSPACE/out/nandios-<date>-x86_64.iso + SHA256SUMS
 set -euo pipefail
+set -E
+# a failure shows up as an annotation on the Actions run
+trap 'echo "::error::failed: $BASH_COMMAND"' ERR
 
 WORKSPACE="${WORKSPACE:-$(pwd)}"
 PROFILE_SRC="$WORKSPACE/profile"
@@ -57,12 +60,12 @@ printf 'NAME=%s\nDATE=%s\n' "$(cat "$WORKSPACE/VERSION")" "$(date +%Y.%m.%d)" > 
 
 log "Building the ISO"
 mkdir -p "$OUT"
-mkarchiso -v -r -w "$WORK" -o "$OUT" "$PROFILE"
+mkarchiso -v -w "$WORK" -o "$OUT" "$PROFILE"
 
 log "The installer starts (libraries of packages built by us)"
 ROOT="$WORK/x86_64/airootfs"
 if chroot "$ROOT" ldd /usr/bin/calamares | grep 'not found'; then
-  echo "calamares has missing libraries: rebuild it in nandios-repo (bump pkgrel)"; exit 1
+  echo "::error::calamares has missing libraries: rebuild it in nandios-repo (bump pkgrel)"; exit 1
 fi
 
 log "Checksums"
