@@ -52,11 +52,21 @@ awk '!/^[[:space:]]*(#|$)/ && !seen[$0]++' "$PROFILE/packages.x86_64" > /tmp/pkg
   && mv /tmp/pkgs "$PROFILE/packages.x86_64"
 echo "  $(wc -l < "$PROFILE/packages.x86_64") packages in total"
 
+# What people and support see: which ISO a PC was installed from.
+printf 'NAME=%s\nDATE=%s\n' "$(cat "$WORKSPACE/VERSION")" "$(date +%Y.%m.%d)" > "$PROFILE/airootfs/etc/nandios-iso"
+
 log "Building the ISO"
 mkdir -p "$OUT"
 mkarchiso -v -r -w "$WORK" -o "$OUT" "$PROFILE"
 
+log "The installer starts (libraries of packages built by us)"
+ROOT="$WORK/x86_64/airootfs"
+if chroot "$ROOT" ldd /usr/bin/calamares | grep 'not found'; then
+  echo "calamares has missing libraries: rebuild it in nandios-repo (bump pkgrel)"; exit 1
+fi
+
 log "Checksums"
 cd "$OUT"
+for iso in ./*.iso; do cp "$WORK/iso/arch/pkglist.x86_64.txt" "${iso%.iso}.pkglist.txt"; done
 sha256sum ./*.iso | tee SHA256SUMS
 ls -lh

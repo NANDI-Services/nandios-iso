@@ -32,3 +32,4 @@ airootfs/etc/systemd/system/multi-user.target.wants/hv_vss_daemon.service -> /us
 airootfs/etc/systemd/system/multi-user.target.wants/vboxservice.service -> /usr/lib/systemd/system/vboxservice.service
 airootfs/etc/systemd/system/multi-user.target.wants/vmtoolsd.service -> /usr/lib/systemd/system/vmtoolsd.service
 airootfs/etc/systemd/system/multi-user.target.wants/vmware-vmblock-fuse.service -> /usr/lib/systemd/system/vmware-vmblock-fuse.service
+airootfs/etc/systemd/system/graphical.target.wants/nandios-smoke.service -> /etc/systemd/system/nandios-smoke.service

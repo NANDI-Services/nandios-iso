@@ -11,7 +11,9 @@ con todo lo de NandiOS, para probarla sin tocar el disco, y trae el
 > [README principal](https://github.com/NANDI-Services/nandios-repo#instalar).
 > Para sumarte al proyecto:
 > [CONTRIBUTING.md](https://github.com/NANDI-Services/nandios-repo/blob/main/CONTRIBUTING.md).
-> Licencia: [MIT](LICENSE).
+> Licencias: el código propio es [MIT](LICENSE); `profile/` es GPL-3.0-or-later
+> (deriva de archiso). NandiOS está basado en Arch Linux y no está afiliado a ese
+> proyecto.
 
 ```
 nandios-repo (catálogo + paquetes firmados en repo.rettercorp.com)

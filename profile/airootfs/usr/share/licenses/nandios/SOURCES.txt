@@ -1,0 +1,18 @@
+NandiOS - código fuente / source code
+
+NandiOS incluye programas de terceros con licencias libres (GPL, LGPL, AGPL y
+otras). Cada uno conserva su licencia: ver /usr/share/licenses/.
+
+Oferta escrita, válida por 3 años desde la publicación de cada ISO: cualquier
+persona puede pedir el código fuente completo de cualquier componente con
+licencia copyleft incluido en esa ISO, sin más costo que el de enviarlo.
+Se pide abriendo un issue en
+https://github.com/NANDI-Services/nandios-repo/issues indicando la fecha de
+la ISO. La lista exacta de paquetes y versiones de cada ISO está en
+https://repo.rettercorp.com/iso/ (nandios-AAAA.MM.DD-x86_64.pkglist.txt).
+
+Los programas que NandiOS empaqueta: https://repo.rettercorp.com/sources/
+
+Written offer, valid for 3 years from each ISO's release: anyone may request
+the complete source code of any copyleft component of that ISO, for no more
+than the cost of sending it, by opening an issue at the address above.

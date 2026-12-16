@@ -23,16 +23,18 @@ SOFTWARE.
 -------------------------------------------------------------------------------
 Scope / Alcance
 
-This license covers the code and documentation written for NandiOS in this
-repository. Software packaged or redistributed by NandiOS keeps its own
+profile/ derives from archiso's releng profile (Arch Linux contributors) and is
+GPL-3.0-or-later: see profile/LICENSE. The MIT license above covers the rest of
+the code and documentation written for NandiOS in this repository. Software packaged or redistributed by NandiOS keeps its own
 license (see each package and docs/28-distribucion.md in nandios-repo).
 
 The names "NANDI" and "NandiOS" and their logos (the Nandi bull) are trademarks
 of NANDI and are not licensed under MIT: forks must use their own name and
 logos.
 
-Esta licencia cubre el código y la documentación escritos para NandiOS en este
-repositorio. El software que NandiOS empaqueta o redistribuye conserva su
+profile/ deriva del perfil releng de archiso y es GPL-3.0-or-later (ver
+profile/LICENSE). La licencia MIT cubre el resto del código y la documentación
+escritos para NandiOS en este repositorio. El software que NandiOS empaqueta o redistribuye conserva su
 propia licencia. Los nombres "NANDI" y "NandiOS" y sus logos (el toro Nandi)
 son marcas de NANDI y no están cubiertos por la licencia MIT: un derivado
 tiene que usar su propio nombre y logos.
