@@ -101,3 +101,19 @@ qemu-system-x86_64 -enable-kvm -m 8G -smp 4 -cpu host \
 - [ ] El sistema instalado arranca con el splash, sin autologin, sin usuario `live`
 - [ ] `snapper list` muestra la config `root`; `sudo pacman -Syu` crea instantáneas
 - [ ] `pacman -Q calamares` no está instalado
+
+## Antes de publicar (desde Beta 1)
+
+El workflow no publica una ISO que no pasa estas comprobaciones:
+
+1. `calamares` encuentra todas sus librerías dentro de la ISO.
+2. `scripts/smoke-test.sh`: la ISO arranca en QEMU, en BIOS y en UEFI, hasta el
+   escritorio en vivo (el servicio `nandios-smoke` avisa por el puerto serie).
+   No reemplaza la prueba de instalación en una PC real.
+
+Además se publica `nandios-AAAA.MM.DD-x86_64.pkglist.txt` (paquetes y
+versiones, para la oferta de código fuente), `SHA256SUMS` incluye el link fijo
+y la versión sale de `VERSION` (queda en `/etc/nandios-iso`).
+
+**Firma:** si existe el secret `ISO_SIGNING_KEY` (clave privada en formato
+armored) se publican `SHA256SUMS.asc` y el `.sha256.asc` del link fijo.
