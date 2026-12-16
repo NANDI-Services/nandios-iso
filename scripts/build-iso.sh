@@ -64,8 +64,9 @@ mkarchiso -v -w "$WORK" -o "$OUT" "$PROFILE"
 
 log "The installer starts (libraries of packages built by us)"
 ROOT="$WORK/x86_64/airootfs"
-if chroot "$ROOT" ldd /usr/bin/calamares | grep 'not found'; then
-  echo "::error::calamares has missing libraries: rebuild it in nandios-repo (bump pkgrel)"; exit 1
+missing=$(chroot "$ROOT" ldd /usr/bin/calamares | grep 'not found' || true)
+if [[ -n $missing ]]; then
+  echo "::error::calamares has missing libraries (bump its pkgrel in nandios-repo): $(echo $missing)"; exit 1
 fi
 
 log "Checksums"
