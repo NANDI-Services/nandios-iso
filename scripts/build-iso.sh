@@ -69,6 +69,12 @@ if [[ -n $missing ]]; then
   echo "::error::calamares has missing libraries (bump its pkgrel in nandios-repo): $(echo $missing)"; exit 1
 fi
 
+# KPMCore 26.12 broke the installer's fstab (no /home): the fixed calamares
+# calls untranslatedNameForType. See docs/15-instalador.md in nandios-repo.
+if ! grep -q untranslatedNameForType "$ROOT"/usr/lib/libcalamares.so*; then
+  echo "::error::calamares without nandios-fs-names.patch: installed systems would not mount /home"; exit 1
+fi
+
 log "Checksums"
 cd "$OUT"
 for iso in ./*.iso; do cp "$WORK/iso/arch/pkglist.x86_64.txt" "${iso%.iso}.pkglist.txt"; done
