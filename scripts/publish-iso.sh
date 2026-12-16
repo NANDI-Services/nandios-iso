@@ -22,6 +22,10 @@ BUCKET="${R2_BUCKET:-nandios-repo}"
 DEST="r2:$BUCKET/iso"
 NOCACHE=(--header-upload 'Cache-Control: no-cache, max-age=0')
 
+# the dated ISOs only, never the fixed link. --filter rules apply in order;
+# mixed --exclude/--include do not in every rclone version
+DATED=(--filter '- nandios-latest-*' --filter '+ nandios-*-x86_64.iso' --filter '- *')
+
 cd "${1:-out}"
 iso=$(ls nandios-*-x86_64.iso)
 sha256sum "$iso" > "$iso.sha256"
@@ -33,7 +37,7 @@ rclone copyto "$iso.sha256" "$DEST/$iso.sha256" "${NOCACHE[@]}"
 rclone copyto "${iso%.iso}.pkglist.txt" "$DEST/${iso%.iso}.pkglist.txt" "${NOCACHE[@]}"
 
 echo "==> Retention: keep the newest $KEEP"
-mapfile -t isos < <(rclone lsf --files-only "$DEST" --exclude 'nandios-latest-*' --include 'nandios-*-x86_64.iso' | sort -r)
+mapfile -t isos < <(rclone lsf --files-only "$DEST" "${DATED[@]}" | sort -r)
 for old in "${isos[@]:$KEEP}"; do
   echo "  - $old"
   rclone deletefile "$DEST/$old"
@@ -42,7 +46,7 @@ for old in "${isos[@]:$KEEP}"; do
 done
 
 echo "==> Index"
-mapfile -t kept < <(rclone lsf --files-only "$DEST" --exclude 'nandios-latest-*' --include 'nandios-*-x86_64.iso' | sort -r)
+mapfile -t kept < <(rclone lsf --files-only "$DEST" "${DATED[@]}" | sort -r)
 : > SHA256SUMS
 for f in "${kept[@]}"; do rclone cat "$DEST/$f.sha256" >> SHA256SUMS; done
 printf '%s\n' "${kept[0]}" > latest.txt
