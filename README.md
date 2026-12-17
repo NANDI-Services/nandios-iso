@@ -22,7 +22,7 @@ nandios-repo (catálogo + paquetes firmados en repo.rettercorp.com)
 GitHub Actions ─ contenedor archlinux privilegiado ─ mkarchiso
         │
         ▼
-nandios-AAAA.MM.DD-x86_64.iso → Cloudflare R2 (repo.rettercorp.com/iso/: últimas 2 + nandios-latest)
+nandios-AAAA.MM.DD-X.Y.Z-x86_64.iso → Cloudflare R2 (repo.rettercorp.com/iso/: últimas 2 + nandios-latest)
 ```
 
 ## Qué trae la ISO
@@ -43,7 +43,7 @@ Sesión live: usuario `live` sin contraseña, con `sudo` sin contraseña.
 1. Descargar el **link fijo**
    [`nandios-latest-x86_64.iso`](https://repo.rettercorp.com/iso/nandios-latest-x86_64.iso)
    (siempre la más nueva). También quedan las 2 más recientes con fecha
-   (`nandios-AAAA.MM.DD-x86_64.iso`; el nombre de la última está en
+   (`nandios-AAAA.MM.DD-X.Y.Z-x86_64.iso`; el nombre de la última está en
    [`latest.txt`](https://repo.rettercorp.com/iso/latest.txt)).
 2. Verificar con
    [`nandios-latest-x86_64.iso.sha256`](https://repo.rettercorp.com/iso/nandios-latest-x86_64.iso.sha256)
