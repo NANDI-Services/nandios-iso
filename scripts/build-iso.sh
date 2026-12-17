@@ -5,7 +5,8 @@
 # .github/workflows/build-iso.yml). Expects:
 #   $WORKSPACE/profile        this repo's archiso profile
 #   $WORKSPACE/nandios-repo   checkout of NANDI-Services/nandios-repo (catalog + key)
-# Output: $WORKSPACE/out/nandios-<date>-x86_64.iso + SHA256SUMS
+# Output: $WORKSPACE/out/nandios-<date>-<version>-x86_64.iso + SHA256SUMS
+#   (date first: the retention and "latest" logic sort the names)
 set -euo pipefail
 set -E
 # a failure shows up as an annotation on the Actions run
@@ -34,6 +35,18 @@ pacman-key --lsign-key "$FPR" >/dev/null
 log "Assembling the profile"
 rm -rf "$PROFILE" "$WORK"
 cp -a "$PROFILE_SRC" "$PROFILE"
+
+# The NandiOS version (SemVer, from VERSION) goes in the file name after the
+# date: nandios-2026.12.17-1.0.0-beta.1-x86_64.iso. The date stays first because
+# publish-iso.sh sorts the names to find the newest ones.
+VER=$(tr -d '[:space:]' < "$WORKSPACE/VERSION")
+[[ $VER =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]] \
+  || { echo "::error::VERSION must look like 1.0.0 or 1.0.0-beta.1 (it says '$VER')"; exit 1; }
+if [[ -f "$REPO/VERSION" && "$(tr -d '[:space:]' < "$REPO/VERSION")" != "$VER" ]]; then
+  echo "::warning::this ISO says $VER but nandios-repo is at $(tr -d '[:space:]' < "$REPO/VERSION"): bump VERSION here when you cut the ISO of that version"
+fi
+sed -i "s|^iso_version=.*|iso_version=\"\$(date --date=\"@\${SOURCE_DATE_EPOCH:-\$(date +%s)}\" +%Y.%m.%d)-$VER\"|" "$PROFILE/profiledef.sh"
+bash -c "declare -A file_permissions; source '$PROFILE/profiledef.sh' && echo \"  ISO name: \$iso_name-\$iso_version-x86_64.iso\""
 
 # Symlinks are declared in symlinks.list (Git on Windows can't keep them).
 while IFS= read -r line; do

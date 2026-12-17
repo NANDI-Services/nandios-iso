@@ -111,9 +111,12 @@ El workflow no publica una ISO que no pasa estas comprobaciones:
    escritorio en vivo (el servicio `nandios-smoke` avisa por el puerto serie).
    No reemplaza la prueba de instalación en una PC real.
 
-Además se publica `nandios-AAAA.MM.DD-x86_64.pkglist.txt` (paquetes y
+Además se publica `nandios-AAAA.MM.DD-X.Y.Z-x86_64.pkglist.txt` (paquetes y
 versiones, para la oferta de código fuente), `SHA256SUMS` incluye el link fijo
-y la versión sale de `VERSION` (queda en `/etc/nandios-iso`).
+y la versión sale de `VERSION` (SemVer, por ejemplo `1.0.0-beta.1`: va en el
+nombre del archivo después de la fecha y queda en `/etc/nandios-iso`). Cuando
+se saca una versión nueva de NandiOS (ver `docs/35-versiones.md` de
+`nandios-repo`), se sube `VERSION` acá y eso arma la ISO.
 
 **Firma:** si existe el secret `ISO_SIGNING_KEY` (clave privada en formato
 armored) se publican `SHA256SUMS.asc` y el `.sha256.asc` del link fijo.
